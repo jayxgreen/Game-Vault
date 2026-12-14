@@ -1,0 +1,28 @@
+@model Game
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h2>@Model.Title</h2>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Genre</dt>
+            <dd class="col-sm-9">@Model.Genre.Name</dd>
+            <dt class="col-sm-3">Platform</dt>
+            <dd class="col-sm-9">@Model.Platform.Name</dd>
+            <dt class="col-sm-3">Released</dt>
+            <dd class="col-sm-9">@Model.ReleaseYear</dd>
+            <dt class="col-sm-3">Hours played</dt>
+            <dd class="col-sm-9">@Model.HoursPlayed</dd>
+            <dt class="col-sm-3">Rating</dt>
+            <dd class="col-sm-9">@Model.Rating.ToString("0.0") / 10</dd>
+            <dt class="col-sm-3">Notes</dt>
+            <dd class="col-sm-9">@Model.Notes</dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-dark">Back to games</a>

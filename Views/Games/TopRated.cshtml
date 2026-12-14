@@ -1,0 +1,20 @@
+@model List<Game>
+
+@{
+    ViewData["Title"] = "Top Rated";
+}
+
+<h2>My Top 5 Games</h2>
+
+<ol class="list-group">
+    @foreach (Game game in Model)
+    {
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>
+                <a asp-action="Details" asp-route-id="@game.Id">@game.Title</a>
+                <small class="text-muted">@game.Genre.Name &middot; @game.Platform.Name</small>
+            </span>
+            <span class="badge badge-success rating-badge">@game.Rating.ToString("0.0")</span>
+        </li>
+    }
+</ol>

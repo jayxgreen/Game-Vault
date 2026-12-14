@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero p-5 mb-4 text-center">
+    <h1 class="display-4">GameVault</h1>
+    <p class="lead">A personal tracker for my favorite hobby: video games.</p>
+    <a asp-controller="Games" asp-action="Index" class="btn btn-light btn-lg mr-2">Browse My Games</a>
+    <a asp-controller="Home" asp-action="Hobby" class="btn btn-outline-light btn-lg">Why I Play</a>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card shadow-sm"><div class="card-body">
+            <h2>@ViewBag.GameCount</h2><p class="text-muted mb-0">Games tracked</p>
+        </div></div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card shadow-sm"><div class="card-body">
+            <h2>@ViewBag.GenreCount</h2><p class="text-muted mb-0">Genres</p>
+        </div></div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card stat-card shadow-sm"><div class="card-body">
+            <h2>@ViewBag.TotalHours</h2><p class="text-muted mb-0">Hours played</p>
+        </div></div>
+    </div>
+</div>

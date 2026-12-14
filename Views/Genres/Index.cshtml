@@ -1,0 +1,22 @@
+@model List<Genre>
+
+@{
+    ViewData["Title"] = "Genres";
+}
+
+<h2>Genres</h2>
+
+<div class="row">
+    @foreach (Genre genre in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@genre.Name</h5>
+                    <p class="card-text">@genre.Description</p>
+                    <span class="badge badge-dark">@genre.Games.Count games</span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
